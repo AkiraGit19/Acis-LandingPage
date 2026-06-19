@@ -1,6 +1,7 @@
 import { Nav } from '@/sections/Nav'
 import { Hero } from '@/sections/Hero'
 import { Servicios } from '@/sections/Servicios'
+import { Trakia } from '@/sections/Trakia'
 import { Stats } from '@/sections/Stats'
 import { Filosofia } from '@/sections/Filosofia'
 import { CTAFinal } from '@/sections/CTAFinal'
@@ -12,6 +13,7 @@ export default function App() {
       <Nav />
       <Hero />
       <Servicios />
+      <Trakia />
       <Stats />
       <Filosofia />
       <CTAFinal />

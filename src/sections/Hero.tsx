@@ -1,48 +1,100 @@
+import { motion } from 'framer-motion'
 import { Button } from '@/components/Button'
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.13, delayChildren: 0.1 } },
+}
+
+const item = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: 'easeOut' as const } },
+}
 
 export function Hero() {
   return (
-    <section className="flex items-center justify-center min-h-dvh px-6 md:px-8 pt-20">
-      <div className="max-w-4xl w-full flex flex-col gap-10">
+    <section
+      className="relative flex items-center justify-center min-h-dvh px-6 md:px-10 pt-20 overflow-hidden"
+      style={{
+        background: '#0D0D0D',
+        backgroundImage: `
+          radial-gradient(ellipse 70% 50% at 50% -10%, rgba(255,255,255,0.045) 0%, transparent 100%),
+          linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)
+        `,
+        backgroundSize: 'auto, 54px 54px, 54px 54px',
+      }}
+    >
+      {/* bottom fade to next section */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
+        style={{ background: 'linear-gradient(to bottom, transparent, #0D0D0D)' }}
+      />
 
-        <span
-          className="text-white/25 text-[10px] uppercase tracking-[0.22em]"
+      <motion.div
+        className="max-w-5xl w-full flex flex-col gap-10 relative z-10"
+        variants={container}
+        initial="hidden"
+        animate="show"
+      >
+        <motion.span
+          variants={item}
+          className="text-white/25 text-[10px] uppercase tracking-[0.24em]"
           style={{ fontFamily: 'Space Mono, monospace' }}
         >
-          ACIS SAC · LIMA, PERÚ · 2026
-        </span>
+          ACIS SAC · AI & Cloud Infrastructure Solutions · Lima, Perú
+        </motion.span>
 
-        <div className="flex flex-col gap-6">
-          <h1
-            className="text-white leading-[0.95] tracking-[0.02em]"
+        <div className="flex flex-col gap-5">
+          <motion.h1
+            variants={item}
+            className="text-white leading-[0.92] tracking-[-0.01em]"
             style={{
               fontFamily: 'Syne, sans-serif',
               fontWeight: 700,
-              fontSize: 'clamp(48px, 8vw, 96px)',
+              fontSize: 'clamp(52px, 9vw, 108px)',
             }}
           >
-            Infraestructura<br />inteligente.
-          </h1>
+            Infraestructura<br />
+            <span style={{ color: 'rgba(255,255,255,0.35)' }}>inteligente.</span>
+          </motion.h1>
 
-          <p
-            className="text-white/50 leading-relaxed max-w-xl"
+          <motion.p
+            variants={item}
+            className="text-white/45 leading-relaxed max-w-lg"
             style={{ fontFamily: 'Inter, sans-serif', fontWeight: 300, fontSize: '15px' }}
           >
             Diseñamos e implementamos soluciones cloud, agentes IA y automatizaciones
             para empresas que quieren escalar con precisión.
-          </p>
+          </motion.p>
         </div>
 
-        <div className="flex items-center gap-6 flex-wrap">
+        <motion.div variants={item} className="flex items-center gap-6 flex-wrap">
           <Button variant="primary" size="lg" href="mailto:hola@acis.pe">
             Agendar demo
           </Button>
           <Button variant="ghost" size="lg" href="#servicios">
             Ver servicios →
           </Button>
-        </div>
+        </motion.div>
 
-      </div>
+        {/* bottom label row */}
+        <motion.div
+          variants={item}
+          className="flex items-center gap-6 pt-4 flex-wrap"
+          style={{ borderTop: '0.5px solid rgba(255,255,255,0.06)' }}
+        >
+          {['Agentes IA', 'Cloud Infra', 'Digitalización', 'Trakia SaaS'].map((tag) => (
+            <span
+              key={tag}
+              className="text-white/20 text-[9px] uppercase tracking-[0.16em]"
+              style={{ fontFamily: 'Space Mono, monospace' }}
+            >
+              {tag}
+            </span>
+          ))}
+        </motion.div>
+      </motion.div>
     </section>
   )
 }
