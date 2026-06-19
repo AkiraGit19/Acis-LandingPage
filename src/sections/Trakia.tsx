@@ -40,7 +40,7 @@ const features = [
 export function Trakia() {
   return (
     <section
-      id="trakia"
+      id="productos"
       className="relative px-6 md:px-10 py-28 overflow-hidden"
       style={{ borderTop: '0.5px solid #1A1A1A', background: '#070707' }}
     >
@@ -67,7 +67,7 @@ export function Trakia() {
                     className="text-white/20 text-[7.5px] uppercase tracking-[0.22em]"
                     style={{ fontFamily: 'Space Mono, monospace' }}
                   >
-                    Producto SaaS
+                    Productos · SaaS
                   </span>
                   <span
                     className="px-2 py-0.5 rounded-[2px] text-[7px] uppercase tracking-[0.1em]"

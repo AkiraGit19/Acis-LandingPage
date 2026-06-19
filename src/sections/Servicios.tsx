@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { AnimateInView } from '@/components/AnimateInView'
 
 const services = [
@@ -66,18 +65,10 @@ export function Servicios() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {services.map(({ n, title, desc }, i) => (
-            <AnimateInView key={n} delay={i * 0.08}>
-              <motion.div
-                className="group flex flex-col gap-4 p-7 rounded-[6px] h-full cursor-default"
-                style={{ background: '#0F0F0F', border: '0.5px solid #1E1E1E' }}
-                whileHover={{
-                  borderColor: 'rgba(255,255,255,0.1)',
-                  backgroundColor: '#131313',
-                  transition: { duration: 0.2 },
-                }}
-              >
+            <AnimateInView key={n} delay={i * 0.08} className="h-full">
+              <div className="service-card flex flex-col gap-4 p-7 rounded-[6px] h-full">
                 <span
-                  className="text-white/18 text-[6.5px] uppercase tracking-[0.14em]"
+                  className="text-white/20 text-[6.5px] uppercase tracking-[0.14em]"
                   style={{ fontFamily: 'Space Mono, monospace' }}
                 >
                   {n}
@@ -94,7 +85,7 @@ export function Servicios() {
                 >
                   {desc}
                 </p>
-              </motion.div>
+              </div>
             </AnimateInView>
           ))}
         </div>

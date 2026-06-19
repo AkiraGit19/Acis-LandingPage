@@ -26,20 +26,20 @@ export function Nav() {
       >
         ACIS
       </span>
-      <div className="flex items-center gap-4">
-        <a
-          href="#trakia"
-          className="hidden md:block text-white/40 hover:text-white/70 transition-colors text-[11px] uppercase tracking-[0.1em]"
-          style={{ fontFamily: 'Space Mono, monospace' }}
-        >
-          Trakia
-        </a>
+      <div className="flex items-center gap-5">
         <a
           href="#servicios"
-          className="hidden md:block text-white/40 hover:text-white/70 transition-colors text-[11px] uppercase tracking-[0.1em]"
+          className="hidden md:block text-white/38 hover:text-white/70 transition-colors text-[10px] uppercase tracking-[0.12em]"
           style={{ fontFamily: 'Space Mono, monospace' }}
         >
           Servicios
+        </a>
+        <a
+          href="#productos"
+          className="hidden md:block text-white/38 hover:text-white/70 transition-colors text-[10px] uppercase tracking-[0.12em]"
+          style={{ fontFamily: 'Space Mono, monospace' }}
+        >
+          Productos
         </a>
         <Button variant="primary" size="sm" href="mailto:hola@acis.pe">
           Agendar demo
