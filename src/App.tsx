@@ -4,6 +4,7 @@ import { Servicios } from '@/sections/Servicios'
 import { Trakia } from '@/sections/Trakia'
 import { Stats } from '@/sections/Stats'
 import { Filosofia } from '@/sections/Filosofia'
+import { Testimonials } from '@/sections/Testimonials'
 import { CTAFinal } from '@/sections/CTAFinal'
 import { Footer } from '@/sections/Footer'
 
@@ -16,6 +17,7 @@ export default function App() {
       <Trakia />
       <Stats />
       <Filosofia />
+      <Testimonials />
       <CTAFinal />
       <Footer />
     </div>
