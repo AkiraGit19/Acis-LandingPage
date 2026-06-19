@@ -25,7 +25,6 @@ export function Hero() {
         backgroundSize: 'auto, 54px 54px, 54px 54px',
       }}
     >
-      {/* bottom fade to next section */}
       <div
         className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
         style={{ background: 'linear-gradient(to bottom, transparent, #0D0D0D)' }}
@@ -42,21 +41,23 @@ export function Hero() {
           className="text-white/25 text-[10px] uppercase tracking-[0.24em]"
           style={{ fontFamily: 'Space Mono, monospace' }}
         >
-          ACIS SAC · AI & Cloud Infrastructure Solutions · Lima, Perú
+          ACIS SAC · Lima, Perú · Empresa de Software
         </motion.span>
 
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-6">
           <motion.h1
             variants={item}
-            className="text-white leading-[0.92] tracking-[-0.01em]"
+            className="text-white leading-[0.92]"
             style={{
               fontFamily: 'Syne, sans-serif',
               fontWeight: 700,
               fontSize: 'clamp(52px, 9vw, 108px)',
+              letterSpacing: '-0.01em',
             }}
           >
-            Infraestructura<br />
-            <span style={{ color: 'rgba(255,255,255,0.35)' }}>inteligente.</span>
+            El software que<br />
+            <span style={{ color: 'rgba(255,255,255,0.3)' }}>tu operación</span><br />
+            necesita.
           </motion.h1>
 
           <motion.p
@@ -64,27 +65,27 @@ export function Hero() {
             className="text-white/45 leading-relaxed max-w-lg"
             style={{ fontFamily: 'Inter, sans-serif', fontWeight: 300, fontSize: '15px' }}
           >
-            Diseñamos e implementamos soluciones cloud, agentes IA y automatizaciones
-            para empresas que quieren escalar con precisión.
+            Desarrollamos productos SaaS y proveemos servicios de software
+            para medianas y grandes empresas, y organismos del Estado peruano.
+            Digitalización, automatización, cloud e integración — todo bajo un mismo techo.
           </motion.p>
         </div>
 
         <motion.div variants={item} className="flex items-center gap-6 flex-wrap">
           <Button variant="primary" size="lg" href="mailto:hola@acis.pe">
-            Agendar demo
+            Agendar reunión
           </Button>
           <Button variant="ghost" size="lg" href="#servicios">
-            Ver servicios →
+            Nuestros servicios →
           </Button>
         </motion.div>
 
-        {/* bottom label row */}
         <motion.div
           variants={item}
           className="flex items-center gap-6 pt-4 flex-wrap"
           style={{ borderTop: '0.5px solid rgba(255,255,255,0.06)' }}
         >
-          {['Agentes IA', 'Cloud Infra', 'Digitalización', 'Trakia SaaS'].map((tag) => (
+          {['Productos SaaS', 'Digitalización', 'Automatización', 'Cloud & Integración', 'Auditorías TI'].map((tag) => (
             <span
               key={tag}
               className="text-white/20 text-[9px] uppercase tracking-[0.16em]"

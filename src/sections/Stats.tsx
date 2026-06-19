@@ -2,10 +2,26 @@ import { useEffect, useRef, useState } from 'react'
 import { useInView, animate } from 'framer-motion'
 import { AnimateInView } from '@/components/AnimateInView'
 
+// Market data that establishes the problem ACIS solves
 const stats = [
-  { value: 87,  suffix: '%', label: 'menos tiempo en procesos manuales' },
-  { value: 3,   suffix: '×', label: 'velocidad de despliegue en cloud' },
-  { value: 100, suffix: '%', label: 'proyectos entregados en plazo' },
+  {
+    value: 91,
+    suffix: '%',
+    label: 'de empresas peruanas reportan problemas con su gestión digital',
+    source: 'Apoyo Consultoría, 2025',
+  },
+  {
+    value: 8,
+    suffix: ' sem',
+    label: 'es nuestro tiempo promedio de implementación',
+    source: 'ACIS · estimado de proyecto',
+  },
+  {
+    value: 100,
+    suffix: '%',
+    label: 'de nuestras soluciones son desarrolladas a medida',
+    source: 'Sin plantillas genéricas',
+  },
 ]
 
 function CountUp({ value, suffix }: { value: number; suffix: string }) {
@@ -37,14 +53,16 @@ export function Stats() {
       style={{ borderTop: '0.5px solid #1A1A1A', background: '#0A0A0A' }}
     >
       <div className="max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3">
-          {stats.map(({ value, suffix, label }, i) => (
-            <AnimateInView key={value} delay={i * 0.12}>
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0"
+          style={{ '--tw-divide-opacity': '1' } as React.CSSProperties}
+        >
+          {stats.map(({ value, suffix, label, source }, i) => (
+            <AnimateInView key={label} delay={i * 0.12}>
               <div
-                className="flex flex-col gap-3 py-10 md:py-0 md:px-12"
+                className="flex flex-col gap-3 py-12 md:py-0 md:px-10"
                 style={{
-                  borderTop: i > 0 ? '0.5px solid #1A1A1A' : undefined,
-                  borderLeft: undefined,
+                  borderLeft: i > 0 ? '0.5px solid #1A1A1A' : undefined,
+                  borderTop: undefined,
                 }}
               >
                 <span
@@ -52,16 +70,22 @@ export function Stats() {
                   style={{
                     fontFamily: 'Syne, sans-serif',
                     fontWeight: 700,
-                    fontSize: 'clamp(52px, 6vw, 76px)',
+                    fontSize: 'clamp(48px, 5.5vw, 72px)',
                   }}
                 >
                   <CountUp value={value} suffix={suffix} />
                 </span>
                 <span
-                  className="text-white/35 text-[11px] leading-snug max-w-[200px]"
+                  className="text-white/40 text-[12px] leading-snug max-w-[210px]"
                   style={{ fontFamily: 'Inter, sans-serif', fontWeight: 300 }}
                 >
                   {label}
+                </span>
+                <span
+                  className="text-white/18 text-[8px] uppercase tracking-[0.08em]"
+                  style={{ fontFamily: 'Space Mono, monospace' }}
+                >
+                  {source}
                 </span>
               </div>
             </AnimateInView>
