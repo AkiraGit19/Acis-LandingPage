@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f2f2f2;font-family:'Space Grotesk',sans-serif}
+.page{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:2px}
+
+.label{font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.2)}
+.label-dark{font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:0.2em;text-transform:uppercase;color:#bbb}
+
+/* ─── HERO WORDMARK ─── */
+.hero{background:#0D0D0D;padding:56px 40px 48px;display:flex;flex-direction:column;gap:36px}
+.wordmark-main{font-family:'Syne',sans-serif;font-size:72px;font-weight:700;letter-spacing:0.06em;color:#fff;line-height:1}
+.wordmark-sub{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-top:10px}
+
+.variants-row{display:flex;align-items:center;gap:32px;padding-top:28px;border-top:0.5px solid rgba(255,255,255,0.07)}
+.variant{display:flex;flex-direction:column;gap:8px}
+.var-label{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.15)}
+
+/* ─── COLOR ─── */
+.color-sec{background:#0D0D0D;padding:32px 40px;border-top:0.5px solid #1a1a1a}
+.swatches{display:flex;gap:4px}
+.sw{flex:1;height:56px;border-radius:4px;display:flex;align-items:flex-end;padding:6px 8px}
+.sw span{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.08em;color:rgba(255,255,255,0.4)}
+.sw-light span{color:rgba(0,0,0,0.3)}
+.color-labels{display:flex;gap:4px;margin-top:6px}
+.cl{flex:1}
+.cl-name{font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:500;color:rgba(255,255,255,0.6)}
+.cl-role{font-family:'Space Mono',monospace;font-size:7px;color:rgba(255,255,255,0.2);margin-top:2px}
+
+/* ─── TYPOGRAPHY ─── */
+.type-sec{background:#0A0A0A;padding:32px 40px;border-top:0.5px solid #1a1a1a}
+.type-row{padding:20px 0;border-bottom:0.5px solid #161616;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.type-row:last-child{border-bottom:none}
+.type-meta-col{display:flex;flex-direction:column;gap:3px;text-align:right;flex-shrink:0}
+.tm-name{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,0.4)}
+.tm-spec{font-family:'Space Mono',monospace;font-size:7px;color:rgba(255,255,255,0.18);letter-spacing:0.06em}
+
+/* ─── COMPONENTS ─── */
+.comp-sec{background:#0D0D0D;padding:32px 40px;border-top:0.5px solid #1a1a1a;display:flex;flex-direction:column;gap:24px}
+.comp-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.btn-p{background:#fff;color:#0D0D0D;border:none;padding:11px 22px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border-radius:3px;cursor:pointer}
+.btn-s{background:transparent;color:#fff;border:0.5px solid rgba(255,255,255,0.25);padding:11px 22px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;border-radius:3px;cursor:pointer}
+.btn-g{background:transparent;color:rgba(255,255,255,0.4);border:none;padding:11px 0;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:400;letter-spacing:0.06em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+.badge{display:inline-flex;padding:4px 9px;border-radius:2px;font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:0.1em;text-transform:uppercase}
+.b-w{background:#fff;color:#0D0D0D}
+.b-o{background:transparent;color:rgba(255,255,255,0.6);border:0.5px solid rgba(255,255,255,0.2)}
+.b-g{background:#1a1a1a;color:rgba(255,255,255,0.4)}
+
+.input-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.inp-group{display:flex;flex-direction:column;gap:5px}
+.inp-label{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3)}
+.inp{width:100%;background:transparent;border:0.5px solid rgba(255,255,255,0.15);border-radius:3px;padding:10px 12px;font-family:'Space Grotesk',sans-serif;font-size:12px;color:#fff;outline:none}
+.inp::placeholder{color:rgba(255,255,255,0.2)}
+
+/* ─── BUSINESS CARDS ─── */
+.cards-sec{background:#0A0A0A;padding:32px 40px;border-top:0.5px solid #1a1a1a;display:flex;flex-direction:column;gap:24px}
+
+.card-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.biz{aspect-ratio:1.75/1;border-radius:8px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+
+/* dark card */
+.biz-d{background:#0D0D0D;border:0.5px solid #1c1c1c}
+/* off-black card */
+.biz-ob{background:#080808;border:0.5px solid #161616}
+/* light card */
+.biz-l{background:#fff}
+/* light gray card */
+.biz-lg{background:#f4f4f4;border:0.5px solid #e8e8e8}
+
+/* card decorative line */
+.c-line{position:absolute;top:0;right:52px;width:0.5px;height:100%;background:rgba(255,255,255,0.04)}
+.c-line-l{position:absolute;top:0;right:52px;width:0.5px;height:100%;background:rgba(0,0,0,0.04)}
+
+.c-wm{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:0.08em;color:#fff}
+.c-wm-l{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:0.08em;color:#0D0D0D}
+.c-sub{font-family:'Space Mono',monospace;font-size:6px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-top:3px}
+.c-sub-l{font-family:'Space Mono',monospace;font-size:6px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(0,0,0,0.25);margin-top:3px}
+
+.c-name{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;color:#fff}
+.c-name-l{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;color:#0D0D0D}
+.c-role{font-family:'Space Mono',monospace;font-size:6.5px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:3px}
+.c-role-l{font-family:'Space Mono',monospace;font-size:6.5px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(0,0,0,0.35);margin-top:3px}
+.c-contact{font-family:'Space Mono',monospace;font-size:7px;color:rgba(255,255,255,0.28);line-height:1.9;letter-spacing:0.03em}
+.c-contact-l{font-family:'Space Mono',monospace;font-size:7px;color:rgba(0,0,0,0.35);line-height:1.9;letter-spacing:0.03em}
+
+/* ─── INSTAGRAM ─── */
+.ig-sec{background:#0D0D0D;padding:32px 40px;border-top:0.5px solid #1a1a1a}
+.ig-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ig-post{aspect-ratio:1/1;border-radius:6px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.ig-handle{font-family:'Space Mono',monospace;font-size:6.5px;letter-spacing:0.1em;color:rgba(255,255,255,0.18)}
+.ig-handle-l{font-family:'Space Mono',monospace;font-size:6.5px;letter-spacing:0.1em;color:rgba(0,0,0,0.2)}
+
+/* ─── PRINT SPEC ─── */
+.spec-sec{background:#080808;padding:24px 40px;border-top:0.5px solid #161616;display:flex;gap:32px;flex-wrap:wrap}
+.spec-item{display:flex;flex-direction:column;gap:4px}
+.spec-k{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.2)}
+.spec-v{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:400;color:rgba(255,255,255,0.55)}
+
+/* ─── RULES ─── */
+.rules-sec{background:#070707;padding:28px 40px;border-top:0.5px solid #141414}
+.rule{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.rule-dot{width:3px;height:3px;background:rgba(255,255,255,0.2);border-radius:50%;margin-top:5px;flex-shrink:0}
+.rule-text{font-family:'Inter',sans-serif;font-size:11px;color:rgba(255,255,255,0.35);line-height:1.65}
+.rule-text b{color:rgba(255,255,255,0.65);font-weight:500}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ 01 WORDMARK ══ -->
+<div class="hero">
+  <div class="label" style="margin-bottom:-20px">01 — Identidad / Wordmark</div>
+
+  <div>
+    <div class="wordmark-main">ACIS</div>
+    <div class="wordmark-sub">AI & Cloud Infrastructure Solutions — Lima, Perú</div>
+  </div>
+
+  <div class="variants-row">
+    <div class="variant">
+      <div class="var-label">Principal</div>
+      <span style="font-family:'Syne',sans-serif;font-size:28px;font-weight:700;letter-spacing:0.08em;color:#fff">ACIS</span>
+    </div>
+    <div style="width:0.5px;height:36px;background:rgba(255,255,255,0.07)"></div>
+    <div class="variant">
+      <div class="var-label">Medium</div>
+      <span style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;letter-spacing:0.08em;color:#fff">ACIS</span>
+    </div>
+    <div style="width:0.5px;height:36px;background:rgba(255,255,255,0.07)"></div>
+    <div class="variant">
+      <div class="var-label">Small</div>
+      <span style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#fff">ACIS</span>
+    </div>
+    <div style="width:0.5px;height:36px;background:rgba(255,255,255,0.07)"></div>
+    <div class="variant">
+      <div class="var-label">Invertido</div>
+      <div style="background:#fff;padding:6px 12px;border-radius:3px">
+        <span style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;letter-spacing:0.08em;color:#0D0D0D">ACIS</span>
+      </div>
+    </div>
+    <div style="width:0.5px;height:36px;background:rgba(255,255,255,0.07)"></div>
+    <div class="variant">
+      <div class="var-label">Con claim</div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <span style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;letter-spacing:0.08em;color:#fff;line-height:1">ACIS</span>
+        <span style="font-family:'Space Mono',monospace;font-size:5.5px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.22)">sac</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 02 COLOR ══ -->
+<div class="color-sec">
+  <div class="label" style="margin-bottom:16px">02 — Paleta de color</div>
+  <div class="swatches">
+    <div class="sw" style="background:#0D0D0D;flex:2"><span>0D0D0D</span></div>
+    <div class="sw" style="background:#0A0A0A"><span>0A0A0A</span></div>
+    <div class="sw" style="background:#080808"><span>080808</span></div>
+    <div class="sw" style="background:#1A1A1A"><span>1A1A1A</span></div>
+    <div class="sw" style="background:#2E2E2E"><span>2E2E2E</span></div>
+    <div class="sw" style="background:#525252"><span>525252</span></div>
+    <div class="sw" style="background:#8A8A8A"><span>8A8A8A</span></div>
+    <div class="sw sw-light" style="background:#EFEFEF"><span style="color:rgba(0,0,0,0.3)">EFEFEF</span></div>
+    <div class="sw sw-light" style="background:#FFFFFF"><span style="color:rgba(0,0,0,0.25)">FFFFFF</span></div>
+  </div>
+  <div class="color-labels" style="margin-top:8px">
+    <div class="cl" style="flex:2"><div class="cl-name">Onyx</div><div class="cl-role">Primary bg</div></div>
+    <div class="cl"><div class="cl-name">Void</div><div class="cl-role">Surface</div></div>
+    <div class="cl"><div class="cl-name">Abyss</div><div class="cl-role">Deep bg</div></div>
+    <div class="cl"><div class="cl-name">G100</div><div class="cl-role">Border</div></div>
+    <div class="cl"><div class="cl-name">G200</div><div class="cl-role">Divider</div></div>
+    <div class="cl"><div class="cl-name">G400</div><div class="cl-role">Icon</div></div>
+    <div class="cl"><div class="cl-name">G600</div><div class="cl-role">Secondary</div></div>
+    <div class="cl"><div class="cl-name">G50</div><div class="cl-role">Light bg</div></div>
+    <div class="cl"><div class="cl-name">White</div><div class="cl-role">Contrast</div></div>
+  </div>
+</div>
+
+<!-- ══ 03 TIPOGRAFÍA ══ -->
+<div class="type-sec">
+  <div class="label" style="margin-bottom:4px">03 — Tipografía</div>
+
+  <div class="type-row">
+    <div>
+      <div style="font-family:'Syne',sans-serif;font-size:38px;font-weight:700;letter-spacing:0.02em;color:#fff;line-height:1">Infraestructura<br>inteligente.</div>
+    </div>
+    <div class="type-meta-col">
+      <div class="tm-name">Syne Bold</div>
+      <div class="tm-spec">Display · 700 · logo & headlines</div>
+    </div>
+  </div>
+
+  <div class="type-row">
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:500;color:#fff">Cloud, IA & Automatización</div>
+    <div class="type-meta-col">
+      <div class="tm-name">Space Grotesk</div>
+      <div class="tm-spec">Subheading · 500 · UI & nav</div>
+    </div>
+  </div>
+
+  <div class="type-row">
+    <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:rgba(255,255,255,0.5);line-height:1.7;max-width:340px">Diseñamos e implementamos soluciones cloud, agentes IA y automatizaciones para empresas que quieren escalar con precisión.</div>
+    <div class="type-meta-col">
+      <div class="tm-name">Inter Regular</div>
+      <div class="tm-spec">Body · 400 · párrafos & docs</div>
+    </div>
+  </div>
+
+  <div class="type-row">
+    <div style="font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:0.14em;text-transform:uppercase">ACIS SAC · LIMA, PERÚ · 2026</div>
+    <div class="type-meta-col">
+      <div class="tm-name">Space Mono</div>
+      <div class="tm-spec">Labels · tags · metadata</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 04 COMPONENTES ══ -->
+<div class="comp-sec">
+  <div class="label">04 — Componentes UI</div>
+
+  <!-- Buttons -->
+  <div>
+    <div style="font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.18);margin-bottom:10px">Botones</div>
+    <div class="comp-row">
+      <button class="btn-p">Agendar demo</button>
+      <button class="btn-s">Ver servicios</button>
+      <button class="btn-g">Documentación →</button>
+    </div>
+  </div>
+
+  <!-- Badges -->
+  <div>
+    <div style="font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.18);margin-bottom:10px">Tags & Badges</div>
+    <div class="comp-row">
+      <span class="badge b-w">AI Agents</span>
+      <span class="badge b-o">Cloud</span>
+      <span class="badge b-g">SaaS</span>
+      <span class="badge b-o">Automatización</span>
+      <span class="badge b-g">Auditoría</span>
+      <span class="badge b-w">Nuevo</span>
+    </div>
+  </div>
+
+  <!-- Inputs -->
+  <div>
+    <div style="font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.18);margin-bottom:10px">Formularios</div>
+    <div class="input-wrap">
+      <div class="inp-group">
+        <span class="inp-label">Nombre</span>
+        <input class="inp" type="text" placeholder="Carlos Rodríguez">
+      </div>
+      <div class="inp-group">
+        <span class="inp-label">Email</span>
+        <input class="inp" type="email" placeholder="hola@acis.pe">
+      </div>
+    </div>
+  </div>
+
+  <!-- Service cards -->
+  <div>
+    <div style="font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.18);margin-bottom:10px">Cards de servicio</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div style="background:#111;border:0.5px solid #1e1e1e;border-radius:6px;padding:16px">
+        <div style="font-family:'Space Mono',monospace;font-size:6.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:10px">01</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;color:#fff;line-height:1.3">Agentes IA</div>
+        <div style="font-family:'Inter',sans-serif;font-size:10px;color:rgba(255,255,255,0.3);margin-top:6px;line-height:1.5">Automatización inteligente de procesos</div>
+      </div>
+      <div style="background:#111;border:0.5px solid #1e1e1e;border-radius:6px;padding:16px">
+        <div style="font-family:'Space Mono',monospace;font-size:6.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:10px">02</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;color:#fff;line-height:1.3">Cloud Infra</div>
+        <div style="font-family:'Inter',sans-serif;font-size:10px;color:rgba(255,255,255,0.3);margin-top:6px;line-height:1.5">Implementación y gestión cloud</div>
+      </div>
+      <div style="background:#111;border:0.5px solid #1e1e1e;border-radius:6px;padding:16px">
+        <div style="font-family:'Space Mono',monospace;font-size:6.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:10px">03</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;color:#fff;line-height:1.3">Digitalización</div>
+        <div style="font-family:'Inter',sans-serif;font-size:10px;color:rgba(255,255,255,0.3);margin-top:6px;line-height:1.5">Optimización de procesos internos</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 05 TARJETAS ══ -->
+<div class="cards-sec">
+  <div class="label">05 — Tarjeta de presentación</div>
+
+  <!-- Dark version -->
+  <div class="card-pair">
+    <div class="biz biz-d">
+      <div class="c-line"></div>
+      <span class="c-wm" style="font-size:15px">ACIS</span>
+      <div>
+        <div class="c-name">Carlos Rodríguez</div>
+        <div class="c-role">CEO & Founder</div>
+      </div>
+    </div>
+    <div class="biz biz-ob">
+      <div class="c-line"></div>
+      <div class="c-sub">AI & Cloud Infrastructure Solutions</div>
+      <div class="c-contact">
+        hola@acis.pe<br>
+        acis.pe<br>
+        +51 999 000 000<br>
+        Lima, Perú
+      </div>
+    </div>
+  </div>
+
+  <!-- Light version -->
+  <div class="card-pair">
+    <div class="biz biz-l">
+      <div class="c-line-l"></div>
+      <span class="c-wm-l" style="font-size:15px">ACIS</span>
+      <div>
+        <div class="c-name-l">Carlos Rodríguez</div>
+        <div class="c-role-l">CEO & Founder</div>
+      </div>
+    </div>
+    <div class="biz biz-lg">
+      <div class="c-line-l"></div>
+      <div class="c-sub-l">AI & Cloud Infrastructure Solutions</div>
+      <div class="c-contact-l">
+        hola@acis.pe<br>
+        acis.pe<br>
+        +51 999 000 000<br>
+        Lima, Perú
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 06 INSTAGRAM ══ -->
+<div class="ig-sec">
+  <div class="label" style="margin-bottom:16px">06 — Redes sociales / Instagram</div>
+  <div class="ig-grid">
+
+    <div class="ig-post" style="background:#0A0A0A;border:0.5px solid #1a1a1a">
+      <div class="ig-handle">@acis.sac</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#fff;line-height:1.1;letter-spacing:0.01em">Automatiza.<br>Escala.<br>Lidera.</div>
+        <div style="font-family:'Space Mono',monospace;font-size:7px;color:rgba(255,255,255,0.2);margin-top:10px;letter-spacing:0.1em;text-transform:uppercase">acis.pe</div>
+      </div>
+    </div>
+
+    <div class="ig-post" style="background:#fff">
+      <div class="ig-handle-l">@acis.sac</div>
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.14em;text-transform:uppercase;color:#aaa;margin-bottom:6px">Resultado</div>
+        <div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#0D0D0D;line-height:1;letter-spacing:-0.02em">87%</div>
+        <div style="font-family:'Inter',sans-serif;font-size:10px;color:#888;margin-top:6px;line-height:1.5">menos tiempo en procesos manuales</div>
+      </div>
+    </div>
+
+    <div class="ig-post" style="background:#080808;border:0.5px solid #141414">
+      <div class="ig-handle">@acis.sac</div>
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:8px">Servicio</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:500;color:#fff;line-height:1.3">Agentes IA<br>para tu equipo</div>
+        <div style="margin-top:12px;font-family:'Space Mono',monospace;font-size:7px;color:rgba(255,255,255,0.2);letter-spacing:0.1em;text-transform:uppercase">Ver más →</div>
+      </div>
+    </div>
+
+    <div class="ig-post" style="background:#0D0D0D;border:0.5px solid #1a1a1a">
+      <div class="ig-handle">@acis.sac</div>
+      <div>
+        <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.6;font-style:italic">"No digitalizamos por moda. Digitalizamos para que tu empresa vuele."</div>
+        <div style="margin-top:10px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.06em;color:rgba(255,255,255,0.9)">ACIS</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ SPECS ══ -->
+<div class="spec-sec">
+  <div class="spec-item">
+    <div class="spec-k">Tarjeta — tamaño</div>
+    <div class="spec-v">85 × 55 mm</div>
+  </div>
+  <div class="spec-item">
+    <div class="spec-k">Papel</div>
+    <div class="spec-v">600 gsm Black Matte</div>
+  </div>
+  <div class="spec-item">
+    <div class="spec-k">Acabado wordmark</div>
+    <div class="spec-v">Spot UV / Foil plata</div>
+  </div>
+  <div class="spec-item">
+    <div class="spec-k">Sangrado</div>
+    <div class="spec-v">3 mm todos los lados</div>
+  </div>
+  <div class="spec-item">
+    <div class="spec-k">Versión digital</div>
+    <div class="spec-v">SVG + PNG @3×</div>
+  </div>
+</div>
+
+<!-- ══ REGLAS ══ -->
+<div class="rules-sec">
+  <div class="label" style="margin-bottom:16px">07 — Reglas de uso</div>
+  <div class="rule"><div class="rule-dot"></div><div class="rule-text"><b>Wordmark:</b> Solo sobre #0D0D0D, #080808 o #FFFFFF. Nunca sobre grises medios ni colores.</div></div>
+  <div class="rule"><div class="rule-dot"></div><div class="rule-text"><b>Tipografía:</b> Syne solo para logo, títulos y display. Space Grotesk para UI. Inter para cuerpo. Space Mono para etiquetas y metadata.</div></div>
+  <div class="rule"><div class="rule-dot"></div><div class="rule-text"><b>Color:</b> Sistema monocromático estricto. La jerarquía se logra con opacidad y peso, no con colores adicionales.</div></div>
+  <div class="rule"><div class="rule-dot"></div><div class="rule-text"><b>Fotografía:</b> Alto contraste, desaturada o B&N. Sin fotos coloridas ni stock genérico.</div></div>
+  <div class="rule"><div class="rule-dot"></div><div class="rule-text"><b>Espaciado:</b> El espacio en blanco es parte del diseño. No saturar las piezas.</div></div>
+  <div class="rule"><div class="rule-dot"></div><div class="rule-text"><b>Logo ícono:</b> Pendiente de desarrollo en Figma/Illustrator para lograr la forma orgánica de las referencias.</div></div>
+  <div style="margin-top:20px;font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.1em;color:rgba(255,255,255,0.1)">ACIS SAC — Brand System v2.0 — 2026</div>
+</div>
+
+</div>
+</body>
+</html>
