@@ -139,9 +139,6 @@ export function Testimonials() {
       {/* header */}
       <div className="max-w-5xl mx-auto px-6 md:px-10 mb-14 text-center">
         <AnimateInView>
-          <span className="text-white/20 text-[7.5px] uppercase tracking-[0.22em] block mb-3" style={{ fontFamily: 'Space Mono, monospace' }}>
-            Clientes
-          </span>
           <h2 className="text-white" style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 'clamp(26px, 3.5vw, 42px)', letterSpacing: '-0.01em' }}>
             Lo que dicen nuestros clientes.
           </h2>

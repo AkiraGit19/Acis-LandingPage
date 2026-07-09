@@ -68,7 +68,7 @@ export function FAQ() {
                   >
                     {q}
                   </span>
-                  <span className="flex-shrink-0" style={{ color: 'rgba(124,95,255,0.7)' }}>
+                  <span className="flex-shrink-0" style={{ color: 'rgba(255,255,255,0.35)' }}>
                     {open === i
                       ? <Minus size={16} strokeWidth={1.5} />
                       : <Plus size={16} strokeWidth={1.5} />

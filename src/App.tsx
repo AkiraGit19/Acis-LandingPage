@@ -17,8 +17,8 @@ export default function App() {
       <Hero />
       <Servicios />
       <HowItWorks />
-      <Trakia />
       <Stats />
+      <Trakia />
       <Filosofia />
       <Testimonials />
       <FAQ />

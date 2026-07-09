@@ -60,7 +60,7 @@ export function Filosofia() {
             >
               En ACIS no traemos soluciones genéricas del extranjero ni vendemos
               licencias que nadie usa. Construimos software que entiende cómo opera
-              tu organización — con la lógica del mercado peruano, soporte real y
+              tu organización, con la lógica del mercado peruano, soporte real y
               equipos técnicos que se responsabilizan por los resultados.
               <br /><br />
               Trabajamos con empresas privadas y con el Estado porque creemos
