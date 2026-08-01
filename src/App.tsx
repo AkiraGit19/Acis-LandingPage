@@ -1,28 +1,28 @@
 import { Nav } from '@/sections/Nav'
 import { Hero } from '@/sections/Hero'
+import { TrustRow } from '@/sections/TrustRow'
 import { Servicios } from '@/sections/Servicios'
+import { Stats } from '@/sections/Stats'
 import { HowItWorks } from '@/sections/HowItWorks'
 import { Trakia } from '@/sections/Trakia'
-import { Stats } from '@/sections/Stats'
-import { Filosofia } from '@/sections/Filosofia'
 import { Testimonials } from '@/sections/Testimonials'
 import { FAQ } from '@/sections/FAQ'
-import { CTAFinal } from '@/sections/CTAFinal'
+import { Contacto } from '@/sections/Contacto'
 import { Footer } from '@/sections/Footer'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#0D0D0D]">
+    <div className="min-h-screen bg-[#F5F4F0]">
       <Nav />
       <Hero />
+      <TrustRow />
       <Servicios />
-      <HowItWorks />
       <Stats />
+      <HowItWorks />
       <Trakia />
-      <Filosofia />
       <Testimonials />
       <FAQ />
-      <CTAFinal />
+      <Contacto />
       <Footer />
     </div>
   )

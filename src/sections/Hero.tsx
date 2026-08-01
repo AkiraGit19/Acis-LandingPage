@@ -2,133 +2,57 @@ import { motion } from 'framer-motion'
 import { Button } from '@/components/Button'
 
 const ease = [0.16, 1, 0.3, 1] as const
-
-const containerVariants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
-}
 const up = {
-  hidden: { opacity: 0, y: 22 },
-  show:   { opacity: 1, y: 0, transition: { duration: 0.85, ease } },
+  hidden: { opacity: 0, y: 20 },
+  show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.8, ease, delay: 0.06 + i * 0.08 } }),
 }
-const right = {
-  hidden: { opacity: 0, x: 24 },
-  show:   { opacity: 1, x: 0, transition: { duration: 1.1, ease } },
-}
+
+const specs = [
+  ['01', 'Para el sector privado y el Estado peruano'],
+  ['02', 'Del diagnóstico a producción en 6–10 semanas'],
+  ['03', 'Sin plantillas importadas — código a medida'],
+]
 
 export function Hero() {
   return (
-    <section
-      className="relative grid lg:grid-cols-[58fr_42fr] min-h-[100dvh] overflow-hidden"
-      style={{ background: '#050505' }}
-    >
-      {/* ── LEFT — content ───────────────────────────────── */}
-      <motion.div
-        className="relative flex flex-col justify-center px-8 md:px-14 lg:px-16 pt-28 pb-14 lg:pb-20 z-10"
-        variants={containerVariants}
-        initial="hidden"
-        animate="show"
-      >
-        {/* eyebrow */}
-        <motion.p
-          variants={up}
-          className="mb-10 text-white/25 text-[9px] uppercase tracking-[0.28em]"
-          style={{ fontFamily: 'Space Mono, monospace' }}
-        >
-          ACIS · Software para el Perú
-        </motion.p>
-
-        {/* headline */}
-        <motion.h1
-          variants={up}
-          style={{
-            fontFamily: 'Syne, sans-serif',
-            fontWeight: 700,
-            fontSize: 'clamp(48px, 5.8vw, 80px)',
-            lineHeight: '0.9',
-            letterSpacing: '-0.035em',
-            color: '#ffffff',
-          }}
-        >
-          Digitaliza<br />
-          y automatiza<br />
-          <span style={{ color: 'rgba(255,255,255,0.42)' }}>tu empresa.</span>
-        </motion.h1>
-
-        {/* divider */}
-        <motion.div
-          variants={up}
-          className="my-8"
-          style={{ width: '32px', height: '0.5px', background: '#2E2E2E' }}
-        />
-
-        {/* subtext */}
-        <motion.p
-          variants={up}
-          style={{
-            fontFamily: 'Inter, sans-serif',
-            fontWeight: 300,
-            fontSize: '14px',
-            lineHeight: '1.7',
-            color: 'rgba(255,255,255,0.3)',
-            maxWidth: '380px',
-          }}
-        >
-          Software a medida y SaaS propio para medianas y
-          grandes empresas peruanas y el Estado.
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div variants={up} className="flex items-center gap-3 flex-wrap mt-10">
-          <Button variant="primary" size="lg" href="mailto:hola@acis.pe">
-            Agendar reunión
-          </Button>
-          <Button variant="secondary" size="lg" href="#servicios">
-            Ver servicios
-          </Button>
+    <section id="top" className="relative min-h-[92dvh] flex items-center overflow-hidden px-6 pt-28 pb-16">
+      <div className="max-w-6xl mx-auto w-full">
+        {/* top index line */}
+        <motion.div custom={0} variants={up} initial="hidden" animate="show" className="flex items-center gap-3 mb-10">
+          <span className="w-2 h-2 bg-[#D6291E]" />
+          <span className="mono text-[11px] text-[#8C897E]">ACIS · Software Factory — Lima, Perú</span>
         </motion.div>
 
-        {/* bottom meta */}
-        <motion.p
-          variants={up}
-          className="mt-auto pt-16 text-white/15 text-[8px] uppercase tracking-[0.2em]"
-          style={{ fontFamily: 'Space Mono, monospace' }}
-        >
-          Lima, Perú · hola@acis.pe
-        </motion.p>
-      </motion.div>
+        <div className="grid lg:grid-cols-[1.5fr_1fr] gap-10 lg:gap-16 items-end">
+          {/* left — thesis */}
+          <div>
+            <motion.h1 custom={1} variants={up} initial="hidden" animate="show" className="display" style={{ fontSize: 'clamp(44px, 7vw, 96px)', lineHeight: 0.98 }}>
+              Software a la<br />medida de las<br />empresas serias<br />del Perú<span className="accent">.</span>
+            </motion.h1>
 
-      {/* ── RIGHT — atmospheric image ─────────────────────── */}
-      <motion.div
-        className="relative hidden lg:block"
-        variants={right}
-        initial="hidden"
-        animate="show"
-      >
-        <img
-          src="https://picsum.photos/seed/acis-lima-empresa/800/1080"
-          alt="Empresa peruana digitalizada"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{
-            filter: 'grayscale(100%) brightness(0.28) contrast(1.3)',
-          }}
-        />
-        {/* left edge blend */}
-        <div
-          className="absolute inset-y-0 left-0 w-48 pointer-events-none"
-          style={{ background: 'linear-gradient(to right, #050505, transparent)' }}
-        />
-        {/* subtle top fade */}
-        <div
-          className="absolute inset-x-0 top-0 h-32 pointer-events-none"
-          style={{ background: 'linear-gradient(to bottom, #050505, transparent)' }}
-        />
-        {/* bottom fade */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
-          style={{ background: 'linear-gradient(to top, #050505, transparent)' }}
-        />
-      </motion.div>
+            <motion.div custom={2} variants={up} initial="hidden" animate="show" className="mt-9 flex items-center gap-3 flex-wrap">
+              <Button variant="primary" size="lg" href="#contacto">Agendar reunión</Button>
+              <Button variant="secondary" size="lg" href="#servicios">Ver qué hacemos</Button>
+            </motion.div>
+          </div>
+
+          {/* right — spec sheet */}
+          <motion.div custom={3} variants={up} initial="hidden" animate="show" className="lg:pb-3">
+            <p className="text-[15px] text-[#55534B] leading-relaxed mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+              Construimos el software que tu operación necesita y lo ponemos en
+              producción. No revendemos licencias ni adaptamos plantillas a la fuerza.
+            </p>
+            <div className="border-t border-[#D3D0C6]">
+              {specs.map(([n, text]) => (
+                <div key={n} className="flex gap-4 py-3.5 border-b border-[#E1DFD7]">
+                  <span className="mono text-[11px] text-[#D6291E] pt-0.5">{n}</span>
+                  <span className="text-[13.5px] text-[#3A3934]" style={{ fontFamily: 'Inter, sans-serif' }}>{text}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </div>
     </section>
   )
 }

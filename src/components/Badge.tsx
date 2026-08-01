@@ -1,21 +1,24 @@
 import { cn } from '@/lib/utils'
 
-type BadgeVariant = 'white' | 'outline' | 'dark'
-
 interface BadgeProps {
-  variant?: BadgeVariant
   children: React.ReactNode
   className?: string
+  dot?: boolean
 }
 
-const base = 'inline-flex items-center px-[9px] py-1 rounded-[2px] font-mono text-[7.5px] uppercase tracking-[0.1em]'
-
-const variants: Record<BadgeVariant, string> = {
-  white:   'bg-white text-[#0D0D0D]',
-  outline: 'bg-transparent text-white/60 border border-white/20',
-  dark:    'bg-[#1A1A1A] text-white/40',
-}
-
-export function Badge({ variant = 'outline', children, className }: BadgeProps) {
-  return <span className={cn(base, variants[variant], className)}>{children}</span>
+/** Hobbes-style capsule label used above section headlines */
+export function Badge({ children, className, dot = true }: BadgeProps) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-2 rounded-full px-3 py-1 text-[10.5px] tracking-[0.02em] text-white/55',
+        'bg-white/[0.04] border border-white/10 backdrop-blur',
+        className,
+      )}
+      style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+    >
+      {dot && <span className="w-1.5 h-1.5 rounded-full bg-white/50" />}
+      {children}
+    </span>
+  )
 }

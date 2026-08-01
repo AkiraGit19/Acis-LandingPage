@@ -1,81 +1,75 @@
+import { motion } from 'framer-motion'
 import { AnimateInView } from '@/components/AnimateInView'
 
 const steps = [
-  {
-    n: '01',
-    title: 'Diagnóstico',
-    desc: 'Analizamos tu operación, sistemas actuales y puntos de fricción en una llamada de 30 minutos. Sin costo, sin compromiso.',
-    detail: '48 horas para presentar un diagnóstico escrito.',
-  },
-  {
-    n: '02',
-    title: 'Propuesta técnica',
-    desc: 'Diseñamos la solución con entregables claros, tecnología definida y precio fijo. Sin sorpresas en el camino.',
-    detail: 'Documento de alcance firmado antes de iniciar.',
-  },
-  {
-    n: '03',
-    title: 'Ejecución',
-    desc: 'Implementamos en semanas, con comunicación directa y acceso al equipo técnico en todo momento.',
-    detail: 'Ciclos de entrega cada 2 semanas.',
-  },
+  { n: '01', title: 'Diagnóstico', desc: 'Llamada de 30 min. Entendemos tu operación, sistemas y cuellos de botella. Sin costo.', tag: 'día 1' },
+  { n: '02', title: 'Propuesta', desc: 'Alcance, tecnología y precio fijo por escrito. Firmamos antes de escribir una línea de código.', tag: 'día 3' },
+  { n: '03', title: 'Ejecución', desc: 'Entregas cada 2 semanas con acceso directo al equipo técnico. Ves avance real, no promesas.', tag: 'sem 1–8' },
+  { n: '04', title: 'Producción y soporte', desc: 'Sale a producción con capacitación y soporte con SLA. Seguimos contigo.', tag: 'sem 8+' },
+]
+
+const timeline = [
+  { label: 'Kickoff y diagnóstico', pct: 100, state: 'ok' },
+  { label: 'Diseño de solución', pct: 100, state: 'ok' },
+  { label: 'Sprint 1 · core', pct: 100, state: 'ok' },
+  { label: 'Sprint 2 · integraciones', pct: 64, state: 'run' },
+  { label: 'QA y capacitación', pct: 0, state: 'wait' },
 ]
 
 export function HowItWorks() {
   return (
-    <section
-      className="px-6 md:px-10 py-28"
-      style={{ borderTop: '0.5px solid #1A1A1A', background: '#080808' }}
-    >
-      <div className="max-w-5xl mx-auto flex flex-col gap-16">
-        <AnimateInView>
-          <div className="text-center flex flex-col gap-3 items-center">
-            <h2 className="text-white" style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 'clamp(28px, 4vw, 48px)', letterSpacing: '-0.01em' }}>
-              En marcha en semanas,<br />no en meses.
-            </h2>
-          </div>
+    <section id="proceso" className="px-6 py-28 border-t border-[#E1DFD7]">
+      <div className="max-w-6xl mx-auto">
+        <AnimateInView className="mb-14 flex items-end justify-between gap-6 flex-wrap">
+          <h2 className="display max-w-2xl" style={{ fontSize: 'clamp(32px, 4.6vw, 60px)' }}>
+            En marcha en semanas,<br />no en trimestres<span className="accent">.</span>
+          </h2>
+          <span className="mono text-[11px] text-[#8C897E] pb-2">Cómo trabajamos</span>
         </AnimateInView>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2 relative">
-          {/* connecting line */}
-          <div
-            className="hidden md:block absolute top-8 left-[17%] right-[17%] pointer-events-none"
-            style={{ height: '0.5px', background: 'linear-gradient(to right, transparent, rgba(255,255,255,0.07), transparent)' }}
-          />
-
-          {steps.map(({ n, title, desc, detail }, i) => (
-            <AnimateInView key={n} delay={i * 0.12}>
-              <div className="flex flex-col gap-5 p-8 rounded-[8px]" style={{ background: '#0C0C0C', border: '0.5px solid #1C1C1C' }}>
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center"
-                  style={{ background: 'rgba(255,255,255,0.03)', border: '0.5px solid rgba(255,255,255,0.08)' }}
-                >
-                  <span
-                    className="text-[11px] text-white/35"
-                    style={{ fontFamily: 'Space Mono, monospace' }}
-                  >
-                    {n}
-                  </span>
+        <div className="grid grid-cols-1 md:grid-cols-4 border-t border-l border-[#E1DFD7] mb-4">
+          {steps.map(({ n, title, desc, tag }) => (
+            <AnimateInView key={n} className="h-full">
+              <div className="lift h-full flex flex-col gap-3 p-6 border-r border-b border-[#E1DFD7] bg-white">
+                <div className="flex items-center justify-between">
+                  <span className="mono text-[13px] text-[#D6291E]">{n}</span>
+                  <span className="mono text-[10px] text-[#B0ADA2]">{tag}</span>
                 </div>
-
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-white/80 text-[17px]" style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600 }}>
-                    {title}
-                  </h3>
-                  <p className="text-white/28 text-[12.5px] leading-relaxed" style={{ fontFamily: 'Inter, sans-serif', fontWeight: 300 }}>
-                    {desc}
-                  </p>
-                </div>
-
-                <div className="mt-auto pt-4" style={{ borderTop: '0.5px solid #1A1A1A' }}>
-                  <span className="text-[9px] uppercase tracking-wider text-white/20" style={{ fontFamily: 'Space Mono, monospace' }}>
-                    {detail}
-                  </span>
-                </div>
+                <h3 className="text-[18px] text-[#14130F]" style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, letterSpacing: '-0.01em' }}>{title}</h3>
+                <p className="text-[#55534B] text-[14px] leading-relaxed" style={{ fontFamily: 'Inter, sans-serif' }}>{desc}</p>
               </div>
             </AnimateInView>
           ))}
         </div>
+
+        <AnimateInView delay={0.1}>
+          <div className="rounded-[3px] bg-white border border-[#E1DFD7] p-6 md:p-8">
+            <div className="flex items-center justify-between mb-7">
+              <span className="text-[16px] text-[#14130F]" style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600 }}>Proyecto · Constructora Horizonte</span>
+              <span className="mono text-[11px] text-[#B0ADA2]">semana 5 / 8</span>
+            </div>
+            <div className="flex flex-col gap-4">
+              {timeline.map((t, i) => (
+                <div key={t.label} className="flex items-center gap-4">
+                  <span className="text-[13.5px] text-[#55534B] w-52 shrink-0" style={{ fontFamily: 'Inter, sans-serif' }}>{t.label}</span>
+                  <div className="flex-1 h-1 bg-[#EAE8E2] overflow-hidden">
+                    <motion.div
+                      className="h-full"
+                      style={{ background: t.state === 'run' ? '#D6291E' : '#14130F' }}
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${t.pct}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1, delay: 0.15 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    />
+                  </div>
+                  <span className="mono text-[10px] w-16 text-right" style={{ color: t.state === 'ok' ? '#8C897E' : t.state === 'run' ? '#D6291E' : '#B0ADA2' }}>
+                    {t.state === 'ok' ? 'listo' : t.state === 'run' ? 'en curso' : 'pendiente'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </AnimateInView>
       </div>
     </section>
   )
