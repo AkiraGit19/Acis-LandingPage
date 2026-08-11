@@ -9,8 +9,8 @@ const up = {
 
 const specs = [
   ['01', 'Para el sector privado y el Estado peruano'],
-  ['02', 'Del diagnóstico a producción en 6–10 semanas'],
-  ['03', 'Sin plantillas importadas — código a medida'],
+  ['02', 'Del diagnóstico a producción en 6 a 10 semanas'],
+  ['03', 'Sin plantillas importadas, código a medida'],
 ]
 
 export function Hero() {
@@ -20,23 +20,27 @@ export function Hero() {
         {/* top index line */}
         <motion.div custom={0} variants={up} initial="hidden" animate="show" className="flex items-center gap-3 mb-10">
           <span className="w-2 h-2 bg-[#D6291E]" />
-          <span className="mono text-[11px] text-[#8C897E]">ACIS · Software Factory — Lima, Perú</span>
+          <span className="mono text-[11px] text-[#8C897E]">ACIS · Software Factory · Lima, Perú</span>
         </motion.div>
 
         <div className="grid lg:grid-cols-[1.5fr_1fr] gap-10 lg:gap-16 items-end">
-          {/* left — thesis */}
+          {/* left - thesis */}
           <div>
-            <motion.h1 custom={1} variants={up} initial="hidden" animate="show" className="display" style={{ fontSize: 'clamp(44px, 7vw, 96px)', lineHeight: 0.98 }}>
-              Software a la<br />medida de las<br />empresas serias<br />del Perú<span className="accent">.</span>
+            <motion.h1 custom={1} variants={up} initial="hidden" animate="show" className="display" style={{ fontSize: 'clamp(42px, 6.2vw, 84px)', lineHeight: 1.0 }}>
+              Todo el software<br />que tu empresa<br />necesita<span className="accent">.</span>
             </motion.h1>
 
-            <motion.div custom={2} variants={up} initial="hidden" animate="show" className="mt-9 flex items-center gap-3 flex-wrap">
+            <motion.p custom={2} variants={up} initial="hidden" animate="show" className="mono text-[13px] text-[#55534B] mt-6 tracking-wide">
+              Desarrollo · Web · Cloud · Automatización · Auditoría
+            </motion.p>
+
+            <motion.div custom={3} variants={up} initial="hidden" animate="show" className="mt-9 flex items-center gap-3 flex-wrap">
               <Button variant="primary" size="lg" href="#contacto">Agendar reunión</Button>
               <Button variant="secondary" size="lg" href="#servicios">Ver qué hacemos</Button>
             </motion.div>
           </div>
 
-          {/* right — spec sheet */}
+          {/* right - spec sheet */}
           <motion.div custom={3} variants={up} initial="hidden" animate="show" className="lg:pb-3">
             <p className="text-[15px] text-[#55534B] leading-relaxed mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
               Construimos el software que tu operación necesita y lo ponemos en

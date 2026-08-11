@@ -1,6 +1,6 @@
 const cols = [
   { title: 'Empresa', links: [['Servicios', '#servicios'], ['Proceso', '#proceso'], ['Clientes', '#clientes'], ['Trakia', '#trakia']] },
-  { title: 'Contacto', links: [['hola@acis.pe', '#contacto'], ['Agendar reunión', '#contacto'], ['Lima, Perú', '#contacto']] },
+  { title: 'Contacto', links: [['contacto@acis.pe', '#contacto'], ['Agendar reunión', '#contacto'], ['Lima, Perú', '#contacto']] },
 ]
 
 export function Footer() {
@@ -29,9 +29,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between mt-14 pt-6 border-t border-[#E1DFD7]">
-          <span className="mono text-[#B0ADA2] text-[10px]">ACIS SAC · 2026</span>
-          <span className="mono text-[#B0ADA2] text-[10px]">Todos los derechos reservados</span>
+        <div className="flex flex-wrap items-center justify-between gap-4 mt-14 pt-6 border-t border-[#E1DFD7]">
+          <span className="mono text-[#B0ADA2] text-[10px]">ACIS SAC · 2026 · Todos los derechos reservados</span>
+          <div className="flex gap-6">
+            <a href="#terminos" className="mono text-[#8C897E] hover:text-[#D6291E] transition-colors text-[10px]">Términos y Condiciones</a>
+            <a href="#privacidad" className="mono text-[#8C897E] hover:text-[#D6291E] transition-colors text-[10px]">Política de Privacidad</a>
+          </div>
         </div>
       </div>
     </footer>

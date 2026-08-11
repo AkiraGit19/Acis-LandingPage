@@ -28,7 +28,7 @@ export function Nav() {
       }}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
-        {/* logo — original Syne 700 */}
+        {/* logo - original Syne 700 */}
         <a href="#top" className="text-[20px] tracking-[0.1em] text-[#14130F] flex items-center gap-2" style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700 }}>
           ACIS<span className="w-1.5 h-1.5 bg-[#D6291E] rounded-full mb-2" />
         </a>

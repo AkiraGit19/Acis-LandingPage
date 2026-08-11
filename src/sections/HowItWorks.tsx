@@ -4,7 +4,7 @@ import { AnimateInView } from '@/components/AnimateInView'
 const steps = [
   { n: '01', title: 'Diagnóstico', desc: 'Llamada de 30 min. Entendemos tu operación, sistemas y cuellos de botella. Sin costo.', tag: 'día 1' },
   { n: '02', title: 'Propuesta', desc: 'Alcance, tecnología y precio fijo por escrito. Firmamos antes de escribir una línea de código.', tag: 'día 3' },
-  { n: '03', title: 'Ejecución', desc: 'Entregas cada 2 semanas con acceso directo al equipo técnico. Ves avance real, no promesas.', tag: 'sem 1–8' },
+  { n: '03', title: 'Ejecución', desc: 'Entregas cada 2 semanas con acceso directo al equipo técnico. Ves avance real, no promesas.', tag: 'sem 1 a 8'},
   { n: '04', title: 'Producción y soporte', desc: 'Sale a producción con capacitación y soporte con SLA. Seguimos contigo.', tag: 'sem 8+' },
 ]
 

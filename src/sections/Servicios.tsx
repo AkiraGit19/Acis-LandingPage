@@ -27,7 +27,7 @@ export function Servicios() {
         </AnimateInView>
 
         <div className="grid lg:grid-cols-[1fr_1.05fr] gap-8 lg:gap-14 items-start">
-          {/* left — selectable list */}
+          {/* left - selectable list */}
           <div className="flex flex-col border-t border-[#E1DFD7]">
             {services.map((s, i) => {
               const isActive = i === active
@@ -59,7 +59,7 @@ export function Servicios() {
             })}
           </div>
 
-          {/* right — live panel */}
+          {/* right - live panel */}
           <div className="lg:sticky lg:top-28">
             <div className="rounded-[3px] bg-white border border-[#E1DFD7] overflow-hidden">
               <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#EAE8E2]">

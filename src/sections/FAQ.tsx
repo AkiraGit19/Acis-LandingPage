@@ -4,7 +4,7 @@ import { Plus, Minus } from 'lucide-react'
 import { AnimateInView } from '@/components/AnimateInView'
 
 const faqs = [
-  { q: '¿Con qué tipo de empresas trabaja ACIS?', a: 'Con medianas y grandes empresas privadas del Perú —construcción, manufactura, logística, seguridad, minería— y con entidades del Estado en procesos de contratación pública. El único requisito real es que quieran digitalizar en serio, no maquillar.' },
+  { q: '¿Con qué tipo de empresas trabaja ACIS?', a: 'Con medianas y grandes empresas privadas del Perú (construcción, manufactura, logística, seguridad, minería) y con entidades del Estado en procesos de contratación pública. El único requisito real es que quieran digitalizar en serio, no maquillar.' },
   { q: '¿Cuánto demora una implementación típica?', a: 'Entre 6 y 10 semanas desde la firma hasta el primer entregable en producción, según el alcance. Trabajamos en ciclos de 2 semanas con entregables concretos, para que veas progreso desde el inicio y no al final.' },
   { q: '¿Pueden participar en licitaciones del Estado?', a: 'Sí. ACIS está constituida como S.A.C. y habilitada para contratar con el Estado peruano. Nos presentamos a procesos de digitalización, desarrollo de software, auditorías TI y automatización.' },
   { q: '¿Qué es Trakia y cuándo estará disponible?', a: 'Trakia es nuestro SaaS propio para gestión de trabajadores de campo: check-in GPS sin señal, reportes de incidentes con IA, panel supervisor en tiempo real y exportación a PLAME. Está en desarrollo; déjanos tu correo y te avisamos apenas abramos el acceso.' },

@@ -24,7 +24,7 @@ export function Contacto() {
   return (
     <section id="contacto" className="px-6 py-28 border-t border-[#E1DFD7]" style={{ background: '#EDECE6' }}>
       <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-16 items-start">
-        {/* left — pitch */}
+        {/* left - pitch */}
         <AnimateInView className="lg:pt-2">
           <div className="flex items-center gap-3 mb-6">
             <span className="w-2 h-2 bg-[#D6291E]" />
@@ -39,7 +39,7 @@ export function Contacto() {
           </p>
           <div className="mt-8 border-t border-[#D3D0C6]">
             {[
-              ['Correo', 'hola@acis.pe'],
+              ['Correo', 'contacto@acis.pe'],
               ['Ubicación', 'Lima, Perú'],
               ['Estado', 'Habilitados para contratar con el Estado'],
             ].map(([k, v]) => (
@@ -51,7 +51,7 @@ export function Contacto() {
           </div>
         </AnimateInView>
 
-        {/* right — form */}
+        {/* right - form */}
         <AnimateInView delay={0.12}>
           <div className="rounded-[3px] bg-white border border-[#D3D0C6] p-7 md:p-9">
             {sent ? (
@@ -76,6 +76,12 @@ export function Contacto() {
                   <div><label className={label}>Teléfono</label><input className={field} placeholder="+51 ..." value={form.telefono} onChange={set('telefono')} /></div>
                 </div>
                 <div><label className={label}>¿Qué quieres digitalizar o automatizar? *</label><textarea className={field} placeholder="Cuéntanos brevemente tu situación..." rows={4} value={form.mensaje} onChange={set('mensaje')} required /></div>
+                <label className="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" required className="mt-1 accent-[#D6291E] shrink-0" />
+                  <span className="text-[12.5px] text-[#8C897E]" style={{ fontFamily: 'Inter, sans-serif', lineHeight: 1.5 }}>
+                    He leído y acepto la <a href="#privacidad" className="text-[#55534B] underline hover:text-[#D6291E]">Política de Privacidad</a> y autorizo el tratamiento de mis datos personales conforme a la Ley N° 29733.
+                  </span>
+                </label>
                 <button type="submit" className="w-full rounded-[2px] bg-[#14130F] text-[#F5F4F0] py-3.5 text-[15px] font-medium hover:bg-[#D6291E] transition-colors">
                   Enviar mensaje
                 </button>

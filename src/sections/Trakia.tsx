@@ -12,7 +12,7 @@ export function Trakia() {
   return (
     <section id="trakia" className="px-6 py-28 border-t border-[#E1DFD7]">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1fr] gap-12 lg:gap-16 items-center">
-        {/* left — statement */}
+        {/* left - statement */}
         <AnimateInView>
           <div className="flex items-center gap-3 mb-6">
             <span className="w-2 h-2 bg-[#D6291E] blink" />
@@ -31,7 +31,7 @@ export function Trakia() {
           </p>
         </AnimateInView>
 
-        {/* right — capability list, spec style */}
+        {/* right - capability list, spec style */}
         <AnimateInView delay={0.12}>
           <div className="border-t border-[#D3D0C6]">
             {teasers.map((t, i) => (

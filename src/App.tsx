@@ -9,6 +9,7 @@ import { Testimonials } from '@/sections/Testimonials'
 import { FAQ } from '@/sections/FAQ'
 import { Contacto } from '@/sections/Contacto'
 import { Footer } from '@/sections/Footer'
+import { Legal } from '@/sections/Legal'
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
       <FAQ />
       <Contacto />
       <Footer />
+      <Legal />
     </div>
   )
 }
